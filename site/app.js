@@ -1,4 +1,4 @@
-import { cropTo, fitInside, fitToLimit, parseLimit, parseMinimum } from './fit.js';
+import { cropTo, fitInside, fitToLimit, parseLimit, parseMinimum, photoPresets, presetPixels } from './fit.js';
 
 const $ = (id) => document.getElementById(id);
 let files = [];
@@ -107,8 +107,28 @@ addEventListener('drop', (e) => {
   if (e.dataTransfer.files.length) add(e.dataTransfer.files);
 });
 addEventListener('paste', (e) => e.clipboardData.files.length && add(e.clipboardData.files));
+const photoPreset = $('photo-preset');
+const photoSource = $('photo-source');
+for (const preset of photoPresets) {
+  const label = `${preset.label} (${preset.widthMm} × ${preset.heightMm} mm)`;
+  photoPreset.append(new Option(label, preset.id));
+}
+
 let timer;
-$('opts').addEventListener('input', () => {
+$('opts').addEventListener('input', (e) => {
+  if (e.target === photoPreset) {
+    const preset = photoPresets.find(({ id }) => id === photoPreset.value);
+    photoSource.hidden = !preset;
+    if (preset) {
+      const { width, height } = presetPixels(preset);
+      $('w').value = width;
+      $('h').value = height;
+      photoSource.href = preset.source;
+    }
+  } else if (e.target === $('w') || e.target === $('h')) {
+    photoPreset.value = '';
+    photoSource.hidden = true;
+  }
   ++run;
   clearResults();
   clearTimeout(timer);

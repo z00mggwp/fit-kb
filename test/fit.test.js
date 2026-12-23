@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cropTo, fitInside, fitToLimit, parseLimit, parseMinimum } from '../site/fit.js';
+import { cropTo, fitInside, fitToLimit, parseLimit, parseMinimum, photoPresets, presetPixels } from '../site/fit.js';
+
+test('printed dimensions round to pixels at 300 per inch', () => {
+  assert.deepEqual(photoPresets.map((preset) => [preset.id, presetPixels(preset)]), [
+    ['uk-passport', { width: 413, height: 531 }],
+    ['us-passport', { width: 600, height: 600 }],
+    ['ca-passport', { width: 591, height: 827 }],
+  ]);
+  assert.ok(photoPresets.every(({ source }) => new URL(source).protocol === 'https:'));
+});
 
 test('reads limits the way people write them', () => {
   assert.equal(parseLimit('200'), 200000);

@@ -1,5 +1,25 @@
 // The search that makes a picture fit a byte limit. No DOM here, so it can be tested in Node.
 
+// Printed dimensions only; these presets do not configure encoder DPI.
+export const photoPresets = [
+  {
+    id: 'uk-passport', label: 'UK passport', widthMm: 35, heightMm: 45,
+    source: 'https://www.gov.uk/photos-for-passports/photo-requirements',
+  },
+  {
+    id: 'us-passport', label: 'US passport', widthMm: 50.8, heightMm: 50.8,
+    source: 'https://travel.state.gov/en/passports/apply/help/photos.html',
+  },
+  {
+    id: 'ca-passport', label: 'Canadian passport', widthMm: 50, heightMm: 70,
+    source: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html',
+  },
+];
+
+export function presetPixels({ widthMm, heightMm }) {
+  return { width: Math.round(widthMm * 300 / 25.4), height: Math.round(heightMm * 300 / 25.4) };
+}
+
 function parseSize(text) {
   const m = /^\s*(\d+(?:[.,]\d+)?)\s*(b|kb|k|mb|m)?\s*$/i.exec(String(text));
   if (!m) throw new Error('Write a size such as 200 KB or 1.5 MB');

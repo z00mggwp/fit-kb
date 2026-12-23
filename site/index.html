@@ -39,10 +39,12 @@
       <form id="opts">
         <label>Maximum size<input id="limit" value="200 KB" /></label>
         <label>Minimum size (optional)<input id="minimum" placeholder="e.g. 20 KB" /></label>
+        <label>Printed photo size<select id="photo-preset" aria-describedby="photo-preset-note"><option value="">Custom</option></select></label>
         <label>Width in px (optional)<input id="w" type="number" min="1" max="8000" placeholder="e.g. 413" /></label>
         <label>Height in px (optional)<input id="h" type="number" min="1" max="8000" placeholder="e.g. 531" /></label>
         <label>Format<select id="type"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>
       </form>
+      <p id="photo-preset-note">Printed-size reference only. Presets calculate pixel dimensions at 300 DPI; they do not set DPI metadata or check application rules. fit-kb modifies images, so follow the authority's instructions on editing and submission. <a id="photo-source" hidden>Official size requirements</a></p>
       <div class="presets"><button type="button">50 KB</button><button type="button">100 KB</button><button type="button">200 KB</button><button type="button">500 KB</button><button type="button">1 MB</button></div>
       <div id="error" role="alert"></div>
       <div id="status" role="status"></div>

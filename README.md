@@ -23,6 +23,21 @@ For a form that accepts a range such as 20–50 KB, set **Minimum size** to
 have an upper limit. If no result fits the requested range, fit-kb shows an
 error instead of offering an out-of-range file.
 
+The **Printed photo size** menu fills the width and height in pixels for a
+printed size at 300 DPI. Choose **Custom**, or edit either dimension, to
+keep using your own pixel values.
+
+| Printed photo reference | Width × height | Pixels at 300 DPI |
+| --- | --- | --- |
+| [UK passport, paper application](https://www.gov.uk/photos-for-passports/photo-requirements) | 35 × 45 mm | 413 × 531 |
+| [US passport, printed photo](https://travel.state.gov/en/passports/apply/help/photos.html) | 2 × 2 in (50.8 × 50.8 mm) | 600 × 600 |
+| [Canadian passport, in person or by mail](https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html) | 50 × 70 mm | 591 × 827 |
+
+These are size references, not digital upload requirements. fit-kb does not
+set DPI metadata or check whether a photo is eligible for submission. It
+resizes and re-encodes images and can crop them; follow the linked authority's
+rules on edits and submission.
+
 HEIC photos work only in browsers that can open them (Safari).
 
 ## Develop
